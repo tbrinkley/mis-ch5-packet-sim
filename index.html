@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulation Option 1: Packet Switching & Hardware Visualizer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,11 +10,11 @@
     
     <style>
         :root {
-            --bg-primary: #080b11;
-            --bg-secondary: #0f1623;
-            --bg-card: #162032;
-            --bg-elevated: #1e2c44;
-            --text-primary: #f1f5f9;
+            --bg-primary: #0a0d14;
+            --bg-secondary: #111827;
+            --bg-card: #1a2234;
+            --bg-elevated: #243048;
+            --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             --neon-blue: #00f3ff;
@@ -22,17 +22,15 @@
             --neon-amber: #ffb700;
             --neon-purple: #b026ff;
             --neon-red: #ff3366;
-            --border-color: #243552;
-            --glow-blue: 0 0 15px rgba(0, 243, 255, 0.35);
-            --glow-green: 0 0 15px rgba(0, 255, 157, 0.35);
-            --glow-red: 0 0 15px rgba(255, 51, 102, 0.35);
+            --border-color: #2b3b55;
+            --glow-blue: 0 0 15px rgba(0, 243, 255, 0.4);
+            --glow-green: 0 0 15px rgba(0, 255, 157, 0.4);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -43,35 +41,34 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-            touch-action: manipulation;
         }
 
         /* Persistent Book & Strategy Banner */
         .strategy-banner {
-            background: linear-gradient(90deg, #1e1b4b 0%, #311042 50%, #1e1b4b 100%);
-            border-bottom: 1px solid #6366f1;
-            padding: 10px 14px;
+            background: linear-gradient(90deg, #1e1b4b 0%, #3b0764 50%, #1e1b4b 100%);
+            border-bottom: 1px solid #818cf8;
+            padding: 12px 16px;
             text-align: center;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            line-height: 1.4;
+            line-height: 1.45;
             color: #e0e7ff;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
             position: sticky;
             top: 0;
             z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
         }
 
         .strategy-banner .badge {
-            background: #4f46e5;
+            background: #6366f1;
             color: #ffffff;
-            padding: 2px 7px;
+            padding: 3px 8px;
             border-radius: 4px;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             font-weight: 800;
             flex-shrink: 0;
@@ -81,7 +78,7 @@
         header {
             background: var(--bg-secondary);
             border-bottom: 1px solid var(--border-color);
-            padding: 14px 18px;
+            padding: 14px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -90,17 +87,17 @@
         }
 
         .header-title h1 {
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             font-weight: 800;
             font-family: 'Orbitron', sans-serif;
-            background: linear-gradient(90deg, var(--neon-blue), #818cf8);
+            background: linear-gradient(90deg, var(--neon-blue), #a5b4fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: 0.5px;
         }
 
         .header-title p {
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: var(--text-secondary);
             margin-top: 2px;
         }
@@ -109,9 +106,9 @@
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             color: var(--neon-blue);
-            padding: 8px 12px;
+            padding: 8px 14px;
             border-radius: 6px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -120,40 +117,48 @@
             transition: all 0.2s;
         }
 
-        .vocab-btn:active {
-            transform: scale(0.97);
+        .vocab-btn:hover {
+            border-color: var(--neon-blue);
+            background: var(--bg-elevated);
         }
 
-        /* Stage Navigation Stepper (Mobile Scrollable) */
+        /* Navigation Stepper */
         .stepper-container {
-            background: #0b1019;
-            padding: 10px 14px;
+            background: #0b0f17;
+            padding: 10px 16px;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             overflow-x: auto;
-            gap: 12px;
+            gap: 10px;
             scrollbar-width: thin;
         }
 
         .step-node {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.78rem;
+            gap: 8px;
+            font-size: 0.8rem;
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
             white-space: nowrap;
-            padding: 4px 6px;
-            border-radius: 4px;
+            padding: 6px 10px;
+            border-radius: 6px;
             flex-shrink: 0;
             transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .step-node:hover:not(.locked) {
+            color: var(--text-primary);
+            background: var(--bg-card);
         }
 
         .step-node.active {
             color: var(--neon-blue);
-            background: rgba(0, 243, 255, 0.08);
+            background: rgba(0, 243, 255, 0.1);
+            border-color: rgba(0, 243, 255, 0.3);
         }
 
         .step-node.completed {
@@ -161,7 +166,7 @@
         }
 
         .step-node.locked {
-            opacity: 0.45;
+            opacity: 0.5;
             cursor: not-allowed;
         }
 
@@ -194,7 +199,7 @@
         }
 
         .step-divider {
-            width: 14px;
+            width: 12px;
             height: 2px;
             background: var(--border-color);
             flex-shrink: 0;
@@ -206,7 +211,7 @@
             max-width: 1200px;
             width: 100%;
             margin: 0 auto;
-            padding: 16px 12px;
+            padding: 16px 14px;
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -217,8 +222,8 @@
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 18px 14px;
-            animation: fadeIn 0.3s ease forwards;
+            padding: 20px 16px;
+            animation: fadeIn 0.25s ease forwards;
         }
 
         .sim-stage.active {
@@ -231,13 +236,13 @@
         }
 
         .stage-header {
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 12px;
         }
 
         .stage-title {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             font-weight: 700;
             color: #ffffff;
             display: flex;
@@ -247,20 +252,24 @@
 
         .stage-desc {
             color: var(--text-secondary);
-            font-size: 0.84rem;
+            font-size: 0.88rem;
             margin-top: 6px;
-            line-height: 1.45;
+            line-height: 1.5;
         }
 
-        /* Generic Controls & Buttons */
+        /* Buttons and Inputs */
+        button {
+            font-family: 'Inter', sans-serif;
+        }
+
         .btn-primary {
             background: linear-gradient(135deg, #0284c7, #0369a1);
             color: #ffffff;
             border: 1px solid #38bdf8;
-            padding: 10px 16px;
+            padding: 10px 18px;
             border-radius: 6px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -276,7 +285,7 @@
         }
 
         .btn-primary:disabled {
-            opacity: 0.35;
+            opacity: 0.4;
             cursor: not-allowed;
             filter: grayscale(80%);
         }
@@ -285,34 +294,78 @@
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
-            padding: 9px 14px;
+            padding: 10px 14px;
             border-radius: 6px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
             min-height: 44px;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-blue);
+            background: var(--bg-elevated);
         }
 
         .btn-success {
             background: linear-gradient(135deg, #059669, #047857);
             border: 1px solid #34d399;
             color: white;
-            padding: 10px 18px;
+            padding: 10px 20px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             cursor: pointer;
             min-height: 44px;
+            transition: all 0.2s;
         }
 
-        /* Diagnostic & Error Alert Boxes */
+        .btn-success:hover {
+            box-shadow: var(--glow-green);
+        }
+
+        /* Form Controls */
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-row label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #090e17;
+            border: 1px solid var(--border-color);
+            color: #ffffff;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 16px; /* 16px prevents mobile safari auto-zoom */
+            font-family: 'Fira Code', monospace;
+            display: block;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: var(--glow-blue);
+        }
+
+        /* Feedback and Diagnostic Alert Boxes */
         .feedback-box {
             padding: 12px 14px;
             border-radius: 6px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-family: 'Fira Code', monospace;
             margin-top: 14px;
-            line-height: 1.4;
+            line-height: 1.45;
             display: none;
         }
 
@@ -321,7 +374,6 @@
             background: rgba(255, 51, 102, 0.12);
             border: 1px solid var(--neon-red);
             color: #ff99b3;
-            box-shadow: var(--glow-red);
         }
 
         .feedback-box.success {
@@ -329,7 +381,6 @@
             background: rgba(0, 255, 157, 0.12);
             border: 1px solid var(--neon-green);
             color: #a7f3d0;
-            box-shadow: var(--glow-green);
         }
 
         .feedback-box.info {
@@ -339,11 +390,11 @@
             color: #bae6fd;
         }
 
-        /* Stage 1: Protocol & Header Construction Grid */
+        /* Two Column Layout Grid */
         .stage-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 14px;
+            gap: 16px;
         }
 
         @media (min-width: 768px) {
@@ -356,46 +407,17 @@
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 14px;
+            padding: 16px;
         }
 
         .config-title {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 700;
             color: var(--neon-blue);
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-        }
-
-        .form-row {
-            margin-bottom: 12px;
-        }
-
-        .form-row label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 4px;
-            text-transform: uppercase;
-        }
-
-        .form-control {
-            width: 100%;
-            background: #0a0e17;
-            border: 1px solid var(--border-color);
-            color: #fff;
-            padding: 10px 12px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-family: 'Fira Code', monospace;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--neon-blue);
         }
 
         .dns-lookup-row {
@@ -404,11 +426,11 @@
         }
 
         .dns-status-pill {
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-family: 'Fira Code', monospace;
-            padding: 4px 8px;
+            padding: 5px 10px;
             border-radius: 4px;
-            margin-top: 4px;
+            margin-top: 6px;
             display: inline-block;
         }
 
@@ -430,7 +452,7 @@
             border-radius: 6px;
             padding: 10px;
             font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             color: var(--neon-green);
             max-height: 80px;
             overflow-y: auto;
@@ -439,9 +461,9 @@
 
         .packets-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 10px;
-            margin-top: 12px;
+            margin-top: 14px;
         }
 
         .packet-chip {
@@ -451,7 +473,7 @@
             border-radius: 6px;
             padding: 10px;
             font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
         }
 
         .packet-chip-header {
@@ -462,29 +484,19 @@
             margin-bottom: 4px;
         }
 
-        /* Stage 2 & 3 Interactive Viewports */
-        .interactive-canvas-box {
-            background: #080d16;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            position: relative;
-            overflow: hidden;
-            padding: 12px;
-            margin-top: 12px;
-        }
-
+        /* Stage 2 & 3 Interactive Diagrams */
         .hardware-selector-group {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 8px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
         .hw-card-btn {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
-            padding: 10px;
+            padding: 12px 10px;
             border-radius: 6px;
             cursor: pointer;
             text-align: left;
@@ -499,7 +511,7 @@
 
         .hw-card-btn .name {
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: #fff;
             display: flex;
             align-items: center;
@@ -507,26 +519,24 @@
         }
 
         .hw-card-btn .role {
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: var(--text-secondary);
-            margin-top: 3px;
+            margin-top: 4px;
         }
 
-        /* SVG Network Diagrams (Fully Responsive) */
+        .interactive-canvas-box {
+            background: #080d16;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
         .network-svg-viewport {
             width: 100%;
             height: auto;
-            max-height: 320px;
+            max-height: 280px;
             display: block;
-        }
-
-        .svg-node {
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .svg-node:hover {
-            filter: brightness(1.2);
         }
 
         .console-log-box {
@@ -535,22 +545,24 @@
             border-radius: 6px;
             padding: 10px 12px;
             font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: #93c5fd;
-            max-height: 100px;
+            max-height: 110px;
             overflow-y: auto;
             margin-top: 10px;
+            line-height: 1.4;
         }
 
-        /* Stage 4: Out of Order Reassembly Puzzle */
+        /* Stage 4 Reassembly Puzzle */
         .puzzle-instructions {
             background: rgba(255, 183, 0, 0.08);
             border: 1px solid var(--neon-amber);
             border-radius: 6px;
-            padding: 10px 12px;
-            font-size: 0.8rem;
+            padding: 12px 14px;
+            font-size: 0.82rem;
             color: #fde68a;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            line-height: 1.45;
         }
 
         .packet-pool-area {
@@ -574,19 +586,19 @@
             padding: 8px 12px;
             border-radius: 6px;
             font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             cursor: pointer;
             user-select: none;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 2px;
-            min-width: 80px;
+            min-width: 90px;
             transition: all 0.2s;
         }
 
-        .puzzle-packet:active {
-            transform: scale(0.95);
+        .puzzle-packet:hover {
+            border-color: var(--neon-amber);
         }
 
         .puzzle-packet.selected-for-move {
@@ -617,19 +629,18 @@
             transition: all 0.2s;
         }
 
+        .tcp-slot:hover {
+            border-color: var(--neon-blue);
+        }
+
         .tcp-slot.filled {
             border-style: solid;
             border-color: var(--neon-blue);
-            background: rgba(0, 243, 255, 0.05);
-        }
-
-        .tcp-slot.valid-slot {
-            border-color: var(--neon-green);
-            background: rgba(0, 255, 157, 0.08);
+            background: rgba(0, 243, 255, 0.06);
         }
 
         .slot-seq-tag {
-            font-size: 0.68rem;
+            font-size: 0.7rem;
             color: var(--text-muted);
             font-family: 'Fira Code', monospace;
         }
@@ -638,7 +649,7 @@
             background: #06090e;
             border: 1px solid #1e293b;
             border-radius: 6px;
-            padding: 12px;
+            padding: 14px;
             text-align: center;
             font-family: 'Fira Code', monospace;
             font-size: 1.1rem;
@@ -648,44 +659,48 @@
             word-break: break-all;
         }
 
-        /* Stage 5: Strategy Check Quiz */
+        /* Stage 5 Strategy Quiz */
         .quiz-item {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 14px;
-            margin-bottom: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
         }
 
         .quiz-q-text {
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             font-weight: 600;
-            color: #fff;
-            margin-bottom: 10px;
+            color: #ffffff;
+            margin-bottom: 12px;
+            line-height: 1.4;
         }
 
         .quiz-choice-btn {
             background: var(--bg-elevated);
             border: 1px solid var(--border-color);
-            padding: 10px 12px;
+            padding: 12px 14px;
             border-radius: 6px;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: var(--text-secondary);
             cursor: pointer;
             text-align: left;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             width: 100%;
             transition: all 0.2s;
+            line-height: 1.35;
         }
 
-        .quiz-choice-btn:active {
-            transform: scale(0.99);
+        .quiz-choice-btn:hover {
+            border-color: var(--neon-blue);
+            color: #fff;
         }
 
         .quiz-choice-btn.correct {
             background: rgba(0, 255, 157, 0.15);
             border-color: var(--neon-green);
             color: #ffffff;
+            font-weight: 600;
         }
 
         .quiz-choice-btn.wrong {
@@ -694,12 +709,12 @@
             color: #ffffff;
         }
 
-        /* Stage 6: Certified Completion Screen */
+        /* Stage 6 Certificate Display */
         .cert-card-container {
             background: #05080e;
             border: 2px solid #3b82f6;
             border-radius: 12px;
-            padding: 18px 12px;
+            padding: 20px 14px;
             position: relative;
             box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
             text-align: center;
@@ -707,7 +722,7 @@
 
         .cert-canvas-frame {
             border: 2px dashed #1e3a8a;
-            padding: 20px 12px;
+            padding: 24px 14px;
             position: relative;
             background: radial-gradient(circle at center, #0e1726 0%, #06090e 100%);
             overflow: hidden;
@@ -725,7 +740,7 @@
         }
 
         .cert-inst-title {
-            font-size: 1.25rem;
+            font-size: 1.35rem;
             font-weight: 900;
             font-family: 'Orbitron', sans-serif;
             color: #ffffff;
@@ -733,18 +748,18 @@
         }
 
         .cert-inst-sub {
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             color: var(--text-secondary);
             margin-top: 2px;
         }
 
         /* Scan Line Font on Student Name */
         .student-name-rendered {
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 900;
             font-family: 'Orbitron', monospace;
             letter-spacing: 2px;
-            margin: 16px 0 8px 0;
+            margin: 18px 0 10px 0;
             position: relative;
             display: inline-block;
             color: #ffffff;
@@ -774,45 +789,45 @@
         }
 
         .cert-body-desc {
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             color: #cbd5e1;
-            line-height: 1.5;
-            max-width: 680px;
-            margin: 10px auto;
+            line-height: 1.55;
+            max-width: 700px;
+            margin: 12px auto;
         }
 
         .cert-skills-badge-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 6px;
-            margin: 14px 0;
+            margin: 16px 0;
             text-align: left;
         }
 
         .cert-skill-tag {
             background: rgba(30, 41, 59, 0.8);
             border: 1px solid #334155;
-            padding: 5px 8px;
+            padding: 6px 8px;
             border-radius: 4px;
-            font-size: 0.68rem;
+            font-size: 0.72rem;
             font-family: 'Fira Code', monospace;
             color: var(--neon-green);
         }
 
         .cert-footer-flex {
-            margin-top: 20px;
+            margin-top: 22px;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             border-top: 1px solid #1e293b;
-            padding-top: 14px;
+            padding-top: 16px;
             flex-wrap: wrap;
             gap: 14px;
         }
 
         .cert-sig-render {
             font-family: 'Great Vibes', cursive;
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--neon-blue);
             line-height: 1;
         }
@@ -821,14 +836,14 @@
             background: linear-gradient(90deg, #991b1b 0%, #7f1d1d 100%);
             border: 2px solid #ef4444;
             color: #fee2e2;
-            padding: 12px 14px;
+            padding: 14px 16px;
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 700;
-            margin-top: 16px;
+            margin-top: 18px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             text-align: left;
         }
 
@@ -842,7 +857,7 @@
             justify-content: center;
             align-items: center;
             z-index: 2000;
-            padding: 14px;
+            padding: 16px;
         }
 
         .modal-overlay.active {
@@ -861,7 +876,7 @@
         }
 
         .modal-head {
-            padding: 14px 16px;
+            padding: 16px;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             justify-content: space-between;
@@ -869,7 +884,7 @@
         }
 
         .modal-scrollable {
-            padding: 14px 16px;
+            padding: 16px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -879,21 +894,21 @@
         .vocab-entry {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            padding: 10px 12px;
+            padding: 12px 14px;
             border-radius: 6px;
         }
 
         .vocab-entry strong {
             color: var(--neon-green);
             font-family: 'Fira Code', monospace;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             display: block;
             margin-bottom: 3px;
         }
 
         .vocab-entry p {
             color: var(--text-secondary);
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             line-height: 1.4;
         }
 
@@ -901,39 +916,25 @@
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             cursor: pointer;
             padding: 4px 8px;
         }
 
-        /* Mobile specific fine-tuning */
-        @media (max-width: 600px) {
-            header {
-                padding: 10px 12px;
-            }
-            .header-title h1 {
-                font-size: 1rem;
-            }
-            .student-name-rendered {
-                font-size: 1.4rem;
-            }
-            .cert-footer-flex {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
+        .close-btn:hover {
+            color: #fff;
         }
     </style>
 </head>
 <body>
 
-    <!-- Persistent Strategy Banner Required by Spec -->
+    <!-- Persistent Strategy Banner -->
     <div class="strategy-banner">
         <span class="badge">MIS Ch. 5 Concept</span>
         <span>Remember to refer to the Management Information Systems book, chapter 5, to see how this network infrastructure supports organizational strategy.</span>
     </div>
 
-    <!-- Application Top Navigation Bar -->
+    <!-- Application Top Header -->
     <header>
         <div class="header-title">
             <h1>Simulation Option 1: Packet Switching & Hardware Visualizer</h1>
@@ -950,32 +951,32 @@
     <div class="stepper-container">
         <div class="step-node active" id="step1Nav" onclick="navigateToStage(1)">
             <div class="step-num">1</div>
-            <span>Packet & DNS Config</span>
+            <span>1. Packet & DNS Config</span>
         </div>
         <div class="step-divider"></div>
         <div class="step-node locked" id="step2Nav" onclick="navigateToStage(2)">
             <div class="step-num">2</div>
-            <span>LAN Switching vs Collision</span>
+            <span>2. LAN Hub vs Switch</span>
         </div>
         <div class="step-divider"></div>
         <div class="step-node locked" id="step3Nav" onclick="navigateToStage(3)">
             <div class="step-num">3</div>
-            <span>WAN & VPN Routing</span>
+            <span>3. WAN & VPN Router</span>
         </div>
         <div class="step-divider"></div>
         <div class="step-node locked" id="step4Nav" onclick="navigateToStage(4)">
             <div class="step-num">4</div>
-            <span>TCP Sequence Reassembly</span>
+            <span>4. TCP Reassembly</span>
         </div>
         <div class="step-divider"></div>
         <div class="step-node locked" id="step5Nav" onclick="navigateToStage(5)">
             <div class="step-num">5</div>
-            <span>Strategy & Metcalfe's Law</span>
+            <span>5. Strategy Check</span>
         </div>
         <div class="step-divider"></div>
         <div class="step-node locked" id="step6Nav" onclick="navigateToStage(6)">
             <div class="step-num">6</div>
-            <span>Certificate Verification</span>
+            <span>6. Certificate</span>
         </div>
     </div>
 
@@ -985,7 +986,7 @@
         <!-- STAGE 1: Packet Header, DNS, Subnet Configuration -->
         <section class="sim-stage active" id="stage1">
             <div class="stage-header">
-                <h2 class="stage-title"><span>📦</span> Step 1: Packet Breakdown & DNS Resolution Lab</h2>
+                <h2 class="stage-title"><span>📦</span> Step 1: Message Encoding, DNS Resolution & Packet Decomposition</h2>
                 <p class="stage-desc">
                     In enterprise networking, human-readable domain names and raw messages cannot be sent directly over physical media without protocol headers, DNS IP translation, and MTU packetization. Configure the headers below to generate valid TCP/IP packets.
                 </p>
@@ -1000,7 +1001,7 @@
                     </div>
 
                     <div class="form-row">
-                        <label>Payload Message (Enterprise Data)</label>
+                        <label>Payload Message (Enterprise Data to Transmit)</label>
                         <input type="text" class="form-control" id="msgInput" value="ORDER #9824: EXPEDITE 500 SMART SENSORS" maxlength="40">
                     </div>
 
@@ -1008,21 +1009,21 @@
                         <label>Target Domain Name (Extranet Supplier)</label>
                         <div class="dns-lookup-row">
                             <input type="text" class="form-control" id="domainInput" value="supply.global-parts.org" readonly>
-                            <button class="btn-secondary" onclick="resolveDnsQuery()">Query DNS</button>
+                            <button type="button" class="btn-secondary" onclick="resolveDnsQuery()">1. Query DNS</button>
                         </div>
-                        <div id="dnsStatusPill" class="dns-status-pill unresolved">Status: IP Unresolved (DNS Query Required)</div>
+                        <div id="dnsStatusPill" class="dns-status-pill unresolved">Status: IP Unresolved (Click "1. Query DNS" first)</div>
                     </div>
 
                     <div class="form-row">
-                        <label>Protocol Suite</label>
+                        <label>Protocol Suite Standard</label>
                         <select class="form-control" id="protocolSelect">
-                            <option value="TCP">TCP/IP (Reliable Byte-Stream with Sequencing)</option>
-                            <option value="RAW">Raw Broadcast (Unreliable / No Headers)</option>
+                            <option value="TCP">TCP/IP (Transmission Control Protocol / Internet Protocol)</option>
+                            <option value="RAW">Raw Broadcast (Unformatted / No TCP Headers)</option>
                         </select>
                     </div>
 
-                    <button class="btn-primary" style="width: 100%; margin-top: 8px;" onclick="validateAndGeneratePackets()">
-                        ⚙️ Encapsulate & Generate Packets
+                    <button type="button" class="btn-primary" style="width: 100%; margin-top: 8px;" onclick="validateAndGeneratePackets()">
+                        ⚙️ 2. Deconstruct Message into TCP Packets
                     </button>
                 </div>
 
@@ -1045,8 +1046,8 @@
                 </div>
             </div>
 
-            <div style="margin-top: 16px; text-align: right;">
-                <button class="btn-primary" id="btnNext1" disabled onclick="advanceToStage(2)">
+            <div style="margin-top: 18px; text-align: right;">
+                <button type="button" class="btn-primary" id="btnNext1" disabled onclick="advanceToStage(2)">
                     Proceed to Step 2: LAN Switching Lab ➔
                 </button>
             </div>
@@ -1063,15 +1064,15 @@
 
             <!-- Hardware Toggle Buttons -->
             <div class="hardware-selector-group">
-                <button class="hw-card-btn selected" id="btnHwHub" onclick="setLanHardwareMode('hub')">
+                <button type="button" class="hw-card-btn selected" id="btnHwHub" onclick="setLanHardwareMode('hub')">
                     <div class="name">🔲 Legacy Hub</div>
                     <div class="role">Layer 1 Multiport Repeater (Indiscriminate Broadcast)</div>
                 </button>
-                <button class="hw-card-btn" id="btnHwSwitch" onclick="setLanHardwareMode('switch')">
+                <button type="button" class="hw-card-btn" id="btnHwSwitch" onclick="setLanHardwareMode('switch')">
                     <div class="name">🔀 Smart Switch</div>
                     <div class="role">Layer 2 MAC Filtering (Dedicated Targeted Frame)</div>
                 </button>
-                <button class="hw-card-btn" id="btnHwWifi" onclick="setLanHardwareMode('wifi')">
+                <button type="button" class="hw-card-btn" id="btnHwWifi" onclick="setLanHardwareMode('wifi')">
                     <div class="name">📶 Wi-Fi Access Point</div>
                     <div class="role">IEEE 802.11 Wireless (Radius Limited ~65 ft)</div>
                 </button>
@@ -1080,17 +1081,17 @@
             <div class="interactive-canvas-box">
                 <!-- SVG LAN Diagram -->
                 <svg class="network-svg-viewport" viewBox="0 0 700 240" id="lanSvg">
-                    <!-- Background Grid & Links -->
+                    <!-- Links -->
                     <line x1="80" y1="120" x2="350" y2="120" stroke="#243552" stroke-width="3" id="lanLineTx" />
                     <line x1="350" y1="120" x2="620" y2="40" stroke="#243552" stroke-width="2" id="lanLineP1" />
                     <line x1="350" y1="120" x2="620" y2="120" stroke="#243552" stroke-width="2" id="lanLineP2" />
                     <line x1="350" y1="120" x2="620" y2="200" stroke="#243552" stroke-width="2" id="lanLineP3" />
 
-                    <!-- Wi-Fi Range Circle (Hidden by default) -->
+                    <!-- Wi-Fi Range Circle -->
                     <circle cx="350" cy="120" r="95" fill="rgba(0, 243, 255, 0.05)" stroke="#00f3ff" stroke-width="1.5" stroke-dasharray="4 4" id="wifiRangeCircle" style="display:none;" />
 
                     <!-- Sender Host -->
-                    <g transform="translate(30, 85)" class="svg-node">
+                    <g transform="translate(30, 85)">
                         <rect width="100" height="70" rx="6" fill="#162032" stroke="#3b82f6" stroke-width="2" />
                         <text x="50" y="28" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">💻 Workstation</text>
                         <text x="50" y="46" fill="#94a3b8" font-size="10" font-family="Fira Code" text-anchor="middle">192.168.1.10</text>
@@ -1098,49 +1099,46 @@
                     </g>
 
                     <!-- Mid Hardware Node -->
-                    <g transform="translate(300, 85)" class="svg-node" id="midHwSvgNode">
+                    <g transform="translate(300, 85)">
                         <rect width="100" height="70" rx="6" fill="#1e293b" stroke="#00f3ff" stroke-width="2" />
                         <text x="50" y="30" fill="#00f3ff" font-size="12" font-weight="bold" text-anchor="middle" id="midHwSvgLabel">Legacy Hub</text>
                         <text x="50" y="52" fill="#94a3b8" font-size="9" text-anchor="middle" id="midHwSvgSub">Broadcasting</text>
                     </g>
 
                     <!-- Destination Node 1 (Printer) -->
-                    <g transform="translate(570, 10)" class="svg-node" id="lanDest1">
+                    <g transform="translate(570, 10)">
                         <rect width="105" height="55" rx="6" fill="#162032" stroke="#243552" stroke-width="1.5" />
                         <text x="52" y="24" fill="#fff" font-size="11" text-anchor="middle">🖨️ Office Printer</text>
                         <text x="52" y="42" fill="#64748b" font-size="9" font-family="Fira Code" text-anchor="middle">192.168.1.15</text>
                     </g>
 
                     <!-- Destination Node 2 (Target ERP DB) -->
-                    <g transform="translate(570, 92)" class="svg-node" id="lanDest2">
+                    <g transform="translate(570, 92)">
                         <rect width="105" height="55" rx="6" fill="#162032" stroke="#00ff9d" stroke-width="1.5" />
                         <text x="52" y="24" fill="#00ff9d" font-size="11" font-weight="bold" text-anchor="middle">🗄️ ERP Database</text>
                         <text x="52" y="42" fill="#94a3b8" font-size="9" font-family="Fira Code" text-anchor="middle">192.168.1.50 (Target)</text>
                     </g>
 
-                    <!-- Destination Node 3 (Public Kiosk - Outside range if Wi-Fi) -->
-                    <g transform="translate(570, 175)" class="svg-node" id="lanDest3">
+                    <!-- Destination Node 3 (Kiosk) -->
+                    <g transform="translate(570, 175)">
                         <rect width="105" height="55" rx="6" fill="#162032" stroke="#243552" stroke-width="1.5" />
                         <text x="52" y="24" fill="#fff" font-size="11" text-anchor="middle">🖥️ Branch Kiosk</text>
                         <text x="52" y="42" fill="#64748b" font-size="9" font-family="Fira Code" text-anchor="middle">192.168.1.99 (90 ft)</text>
                     </g>
-
-                    <!-- Animated Packet Dot -->
-                    <circle cx="80" cy="120" r="7" fill="#00f3ff" id="lanAnimDot" style="display:none;" />
                 </svg>
 
                 <div class="console-log-box" id="lanConsoleLog">
-                    [LAN READY] Select a hardware mode, then press "Test LAN Transmission" to evaluate network behavior.
+                    [LAN READY] Select a hardware mode above, then click "Test LAN Transmission" to evaluate frame delivery.
                 </div>
             </div>
 
             <div class="feedback-box" id="stage2Feedback"></div>
 
-            <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <button class="btn-primary" onclick="runLanHardwareTest()">
+            <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <button type="button" class="btn-primary" onclick="runLanHardwareTest()">
                     ▶️ Test LAN Transmission
                 </button>
-                <button class="btn-primary" id="btnNext2" disabled onclick="advanceToStage(3)">
+                <button type="button" class="btn-primary" id="btnNext2" disabled onclick="advanceToStage(3)">
                     Proceed to Step 3: WAN Routing ➔
                 </button>
             </div>
@@ -1151,7 +1149,7 @@
             <div class="stage-header">
                 <h2 class="stage-title"><span>🌐</span> Step 3: WAN Dynamic Packet-Switching & VPN Tunneling</h2>
                 <p class="stage-desc">
-                    Your packet must now leave the local building and travel across the <strong>Wide Area Network (WAN) / Internet</strong> to reach the Supplier Extranet. You must configure the Gateway <strong>Router</strong> and choose whether to encrypt via a <strong>VPN</strong> tunnel to protect corporate secrets.
+                    Your packet must now leave the local building and travel across the <strong>Wide Area Network (WAN) / Internet</strong> to reach the Supplier Extranet. Configure the Gateway <strong>Router</strong> and choose whether to encrypt via a <strong>VPN</strong> tunnel to protect corporate secrets.
                 </p>
             </div>
 
@@ -1161,9 +1159,9 @@
                     <div class="config-title">WAN Gateway Routing & Tunneling</div>
 
                     <div class="form-row">
-                        <label>Inter-Network Hardware</label>
+                        <label>Inter-Network Hardware Device</label>
                         <select class="form-control" id="wanDeviceSelect">
-                            <option value="switch_err">LAN Switch (Try routing between different networks)</option>
+                            <option value="switch_err">LAN Switch (Attempt routing across external WAN)</option>
                             <option value="router_ok">Enterprise Router (Layer 3 IP Packet Routing)</option>
                         </select>
                     </div>
@@ -1184,7 +1182,7 @@
                         </select>
                     </div>
 
-                    <button class="btn-primary" style="width: 100%; margin-top: 6px;" onclick="runWanSimulation()">
+                    <button type="button" class="btn-primary" style="width: 100%; margin-top: 6px;" onclick="runWanSimulation()">
                         🚀 Dispatch Transmission Across WAN
                     </button>
                 </div>
@@ -1213,7 +1211,7 @@
                             <text x="45" y="44" fill="#94a3b8" font-size="8" font-family="Fira Code" text-anchor="middle">Extranet B</text>
                         </g>
 
-                        <!-- Legend Text inside SVG -->
+                        <!-- Legend -->
                         <text x="250" y="28" fill="#00f3ff" font-size="8" font-family="Fira Code" text-anchor="middle">Path A: Fiber-Optic Backbone (Low Jitter)</text>
                         <text x="250" y="94" fill="#00ff9d" font-size="8" font-family="Fira Code" text-anchor="middle">Path B: Terrestrial Broadband</text>
                         <text x="250" y="185" fill="#ffb700" font-size="8" font-family="Fira Code" text-anchor="middle">Path C: Redundant Satellite / T1 Link</text>
@@ -1223,8 +1221,8 @@
                 </div>
             </div>
 
-            <div style="margin-top: 16px; text-align: right;">
-                <button class="btn-primary" id="btnNext3" disabled onclick="advanceToStage(4)">
+            <div style="margin-top: 18px; text-align: right;">
+                <button type="button" class="btn-primary" id="btnNext3" disabled onclick="advanceToStage(4)">
                     Proceed to Step 4: TCP Reassembly ➔
                 </button>
             </div>
@@ -1240,36 +1238,36 @@
             </div>
 
             <div class="puzzle-instructions">
-                <strong>Interactive Reassembly Rules:</strong> The destination operating system must buffer each packet and match its <code>SEQ #</code>. Place all packets in proper numerical order to verify the TCP Checksum and unlock message decryption.
+                <strong>Interactive Reassembly Instructions:</strong> Click or tap a packet card in the Disordered Buffer below, then click the matching <code>BUFFER SLOT</code>. Once all packets are placed, verify the alignment to rebuild the payload.
             </div>
 
             <div style="font-size: 0.8rem; font-weight: 700; color: var(--neon-amber); text-transform: uppercase; margin-bottom: 6px;">
-                Incoming Disordered Buffer (Tap to Select Packet):
+                Incoming Disordered Buffer (Click to Select Packet):
             </div>
             <div class="packet-pool-area" id="disorderedPool">
                 <!-- Out of order chips rendered by JS -->
             </div>
 
             <div style="font-size: 0.8rem; font-weight: 700; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 6px;">
-                Sequential TCP Buffer Slots (Tap Target Slot to Place):
+                Sequential TCP Buffer Slots (Click Slot to Place Selected Packet):
             </div>
             <div class="target-slots-grid" id="tcpSlotsContainer">
                 <!-- Target slots rendered by JS -->
             </div>
 
-            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-                <button class="btn-secondary" onclick="resetReassemblyPuzzle()">🔄 Reset Slots</button>
-                <button class="btn-primary" onclick="verifyTcpReassembly()">⚡ Verify TCP Alignment & Checksum</button>
+            <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+                <button type="button" class="btn-secondary" onclick="resetReassemblyPuzzle()">🔄 Reset Slots</button>
+                <button type="button" class="btn-primary" onclick="verifyTcpReassembly()">⚡ Verify TCP Alignment & Checksum</button>
             </div>
 
-            <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 4px;">Reconstructed Payload Output:</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 4px;">Reconstructed Payload Output:</div>
             <div class="assembled-preview" id="assembledTextPreview">AWAITING COMPLETE SEQUENCING...</div>
 
             <div class="feedback-box" id="stage4Feedback"></div>
 
-            <div style="margin-top: 16px; text-align: right;">
-                <button class="btn-primary" id="btnNext4" disabled onclick="advanceToStage(5)">
-                    Proceed to Step 5: Enterprise Strategy Check ➔
+            <div style="margin-top: 18px; text-align: right;">
+                <button type="button" class="btn-primary" id="btnNext4" disabled onclick="advanceToStage(5)">
+                    Proceed to Step 5: Strategy Check ➔
                 </button>
             </div>
         </section>
@@ -1286,24 +1284,24 @@
             <div id="quizContainer">
                 <!-- Question 1 -->
                 <div class="quiz-item" data-q="1" data-correct="2">
-                    <div class="quiz-q-text">1. According to <strong>Metcalfe's Law</strong>, if an enterprise expands its supplier network from 10 nodes to 30 nodes, how does the mathematical value of the network scale?</div>
+                    <div class="quiz-q-text">1. According to <strong>Metcalfe's Law</strong>, if an enterprise expands its connected supplier network from 10 nodes to 30 nodes, how does the inherent value of the network scale?</div>
                     <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 1, 0)">A) It scales linearly by 3x (Value = 30).</div>
                     <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 1, 1)">B) It decreases due to increased broadband collision costs.</div>
-                    <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 1, 2)">C) It scales quadratically with N² (from 10² = 100 to 30² = 900 value units).</div>
+                    <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 1, 2)">C) It scales proportionally to the square of connected users (N²), jumping from 10² = 100 to 30² = 900 value units.</div>
                 </div>
 
                 <!-- Question 2 -->
                 <div class="quiz-item" data-q="2" data-correct="1">
                     <div class="quiz-q-text">2. What key organizational distinction separates an <strong>Intranet</strong> from an <strong>Extranet</strong>?</div>
                     <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 2, 0)">A) Intranets operate exclusively on wireless cellular 5G; extranets use dial-up.</div>
-                    <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 2, 1)">B) An intranet is strictly internal for employees; an extranet securely opens selective internal resources to external partners/suppliers.</div>
-                    <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 2, 2)">C) Extranets are managed by the NSF and forbid commercial buying or selling.</div>
+                    <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 2, 1)">B) An intranet provides internal web resources exclusively for employees; an extranet securely opens selective internal resources to external partners/suppliers.</div>
+                    <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 2, 2)">C) Extranets are managed by the NSF and strictly forbid commercial transactions.</div>
                 </div>
 
                 <!-- Question 3 -->
                 <div class="quiz-item" data-q="3" data-correct="0">
                     <div class="quiz-q-text">3. Why was the invention of <strong>TCP/IP</strong> pivotal in transitioning from ARPANET to the modern Internet?</div>
-                    <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 3, 0)">A) It provided a universal intermediary standard allowing heterogeneous networks using disparate protocols to communicate seamlessly.</div>
+                    <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 3, 0)">A) It provided a universal intermediary standard allowing heterogeneous networks using disparate proprietary protocols to intercommunicate.</div>
                     <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 3, 1)">B) It forced all corporate computing to operate without physical routers or DNS servers.</div>
                     <div class="quiz-choice-btn" onclick="handleQuizChoice(this, 3, 2)">C) It replaced digital fiber-optics with analog telephone modems.</div>
                 </div>
@@ -1311,11 +1309,11 @@
 
             <div class="feedback-box" id="stage5Feedback"></div>
 
-            <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <div id="quizScoreTracker" style="font-family: 'Fira Code'; font-size: 0.82rem; color: var(--neon-amber);">
+            <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div id="quizScoreTracker" style="font-family: 'Fira Code'; font-size: 0.85rem; color: var(--neon-amber);">
                     Score: 0 / 3 Correct
                 </div>
-                <button class="btn-primary" id="btnNext5" disabled onclick="advanceToStage(6)">
+                <button type="button" class="btn-primary" id="btnNext5" disabled onclick="advanceToStage(6)">
                     Unlock Official Certificate ➔
                 </button>
             </div>
@@ -1326,17 +1324,17 @@
             <div class="stage-header">
                 <h2 class="stage-title"><span>🏆</span> Step 6: Certificate of Laboratory Competency</h2>
                 <p class="stage-desc">
-                    Congratulations! You have diagnosed network collisions, routed packets across enterprise WAN gateways, reassembled out-of-order data via TCP sequence numbers, and aligned network infrastructure with organizational strategy.
+                    You have diagnosed network collisions, routed packets across enterprise WAN gateways, reassembled out-of-order data via TCP sequence numbers, and aligned network infrastructure with organizational strategy.
                 </p>
             </div>
 
             <!-- Name Entry Form -->
-            <div id="nameInputWrapper" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 18px; border-radius: 8px; max-width: 500px; margin: 0 auto; text-align: center;">
-                <div style="font-weight: 700; margin-bottom: 6px; font-size: 1rem; color: #fff;">Enter Your Full Student Name</div>
-                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 14px;">Your name will be rendered with holographic scan lines onto your institutional certificate.</div>
+            <div id="nameInputWrapper" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 22px; border-radius: 8px; max-width: 520px; margin: 0 auto; text-align: center;">
+                <div style="font-weight: 700; margin-bottom: 6px; font-size: 1.05rem; color: #fff;">Enter Your Full Student Name</div>
+                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 16px;">Your name will be rendered with holographic scan lines onto your institutional certificate.</div>
                 
-                <input type="text" id="certStudentName" placeholder="e.g. Jordan Miller" class="form-control" style="text-align: center; margin-bottom: 12px; font-size: 1rem;">
-                <button class="btn-success" style="width: 100%;" onclick="renderOfficialCertificate()">
+                <input type="text" id="certStudentName" placeholder="e.g. Alex Morgan" class="form-control" style="text-align: center; margin-bottom: 14px;">
+                <button type="button" class="btn-success" style="width: 100%;" onclick="renderOfficialCertificate()">
                     🎓 Generate & Verify Certificate
                 </button>
             </div>
@@ -1345,15 +1343,15 @@
             <div id="officialCertFrame" style="display: none; margin-top: 18px;">
                 <div class="cert-card-container">
                     <div class="cert-canvas-frame">
-                        <div style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--neon-blue); font-weight: 800; margin-bottom: 4px;">
+                        <div style="font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--neon-blue); font-weight: 800; margin-bottom: 4px;">
                             Official MIS Laboratory Credential
                         </div>
                         <div class="cert-inst-title">BARSTOW COMMUNITY COLLEGE</div>
                         <div class="cert-inst-sub">Department of Management Information Systems • Chapter 5 Lab</div>
 
-                        <div style="margin: 14px auto; height: 1px; width: 75%; background: linear-gradient(90deg, transparent, #3b82f6, transparent);"></div>
+                        <div style="margin: 16px auto; height: 1px; width: 75%; background: linear-gradient(90deg, transparent, #3b82f6, transparent);"></div>
 
-                        <div style="font-size: 0.85rem; color: #94a3b8;">This certifies that</div>
+                        <div style="font-size: 0.88rem; color: #94a3b8;">This certifies that</div>
 
                         <div>
                             <div class="student-name-rendered" id="certNameDisplay" data-text="STUDENT NAME">
@@ -1375,25 +1373,25 @@
                         </div>
 
                         <div class="cert-footer-flex">
-                            <div style="text-align: left; font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--neon-amber);">
+                            <div style="text-align: left; font-family: 'Fira Code', monospace; font-size: 0.75rem; color: var(--neon-amber);">
                                 <div><strong>COMPLETION TIMESTAMP:</strong></div>
                                 <div id="certTimestampText">2026-08-30 16:45:12.894 UTC</div>
-                                <div style="color: #64748b; font-size: 0.65rem; margin-top: 2px;">AUTHENTICATION: BCC-MIS-PASS-SEC88</div>
+                                <div style="color: #64748b; font-size: 0.68rem; margin-top: 2px;">AUTHENTICATION: BCC-MIS-PASS-SEC88</div>
                             </div>
 
                             <div style="text-align: right;">
                                 <div class="cert-sig-render">Timothy Brinkley</div>
-                                <div style="height: 1px; width: 160px; background: #64748b; margin: 2px 0 3px auto;"></div>
-                                <div style="font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase;">Timothy Brinkley, Instructor</div>
-                                <div style="font-size: 0.65rem; color: #64748b;">Barstow Community College</div>
+                                <div style="height: 1px; width: 170px; background: #64748b; margin: 2px 0 4px auto;"></div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Timothy Brinkley, Instructor</div>
+                                <div style="font-size: 0.68rem; color: #64748b;">Barstow Community College</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Canvas Screenshot Notice (No Print Button Allowed) -->
+                    <!-- Canvas Screenshot Notice -->
                     <div class="canvas-screenshot-warning">
-                        <span style="font-size: 1.5rem;">📸</span>
-                        <span><strong>CANVAS SUBMISSION NOTICE:</strong> Do not print this page. Take a full screenshot of this verified certificate and upload the image file to your Canvas assignment dropbox.</span>
+                        <span style="font-size: 1.6rem;">📸</span>
+                        <span><strong>CANVAS SUBMISSION NOTICE:</strong> Do not print this page. Take a full screenshot of this verified certificate and upload the image file directly to your Canvas assignment.</span>
                     </div>
                 </div>
             </div>
@@ -1406,7 +1404,7 @@
         <div class="modal-card" onclick="event.stopPropagation()">
             <div class="modal-head">
                 <h3 style="font-family: 'Orbitron'; font-size: 1.05rem; color: var(--neon-blue);">Chapter 5 Vocabulary (21 Terms)</h3>
-                <button class="close-btn" onclick="toggleVocabModal(false)">&times;</button>
+                <button type="button" class="close-btn" onclick="toggleVocabModal(false)">&times;</button>
             </div>
             <div class="modal-scrollable" id="vocabListTarget">
                 <!-- Injected via JS -->
@@ -1416,32 +1414,25 @@
 
     <!-- JavaScript Engine -->
     <script>
-        // Web Audio Synthesizer (Zero External Dependencies)
-        let audioCtx = null;
-        function getAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            return audioCtx;
-        }
-
-        function playSound(freq, type, duration, vol = 0.08) {
+        // Web Audio Synthesizer wrapped safely in try/catch blocks
+        function playSound(freq, type, duration, vol) {
             try {
-                const ctx = getAudioContext();
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.type = type;
+                osc.type = type || 'sine';
                 osc.frequency.value = freq;
-                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.setValueAtTime(vol || 0.05, ctx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start();
                 osc.stop(ctx.currentTime + duration);
-            } catch (e) {}
+            } catch (e) {
+                // Audio failure shouldn't disrupt UI interaction
+            }
         }
 
         // Vocabulary Data from Specs
@@ -1479,9 +1470,10 @@
         let slotPlacements = {};
         let quizAnswers = { 1: null, 2: null, 3: null };
 
-        // Initialize Vocabulary Modal
+        // Initialize Vocabulary
         function initVocab() {
             const list = document.getElementById('vocabListTarget');
+            if (!list) return;
             list.innerHTML = VOCAB_DATA.map(v => `
                 <div class="vocab-entry">
                     <strong>${v.term}</strong>
@@ -1492,6 +1484,7 @@
 
         function toggleVocabModal(show) {
             const modal = document.getElementById('vocabModal');
+            if (!modal) return;
             if (show) {
                 modal.classList.add('active');
                 playSound(440, 'sine', 0.1);
@@ -1501,7 +1494,7 @@
             }
         }
 
-        // Navigation Engine
+        // Stepper Navigation
         function navigateToStage(stageNum) {
             if (stageNum > currentUnlockedStage) {
                 playSound(200, 'sawtooth', 0.15);
@@ -1509,7 +1502,8 @@
             }
             activeStageIndex = stageNum;
             document.querySelectorAll('.sim-stage').forEach(el => el.classList.remove('active'));
-            document.getElementById(`stage${stageNum}`).classList.add('active');
+            const targetStage = document.getElementById('stage' + stageNum);
+            if (targetStage) targetStage.classList.add('active');
             updateStepperUI();
             playSound(520, 'sine', 0.08);
         }
@@ -1524,7 +1518,8 @@
 
         function updateStepperUI() {
             for (let i = 1; i <= 6; i++) {
-                const node = document.getElementById(`step${iNavId(i)}`);
+                const node = document.getElementById('step' + i + 'Nav');
+                if (!node) continue;
                 node.classList.remove('active', 'completed', 'locked');
                 if (i === activeStageIndex) {
                     node.classList.add('active');
@@ -1534,10 +1529,6 @@
                     node.classList.add('locked');
                 }
             }
-        }
-
-        function iNavId(i) {
-            return `${i}Nav`;
         }
 
         // ================= STAGE 1: DNS & Packetization =================
@@ -1554,27 +1545,29 @@
         }
 
         function validateAndGeneratePackets() {
-            const msg = document.getElementById('msgInput').value.trim();
-            const protocol = document.getElementById('protocolSelect').value;
+            const msgInput = document.getElementById('msgInput');
+            const msg = msgInput ? msgInput.value.trim() : '';
+            const protocolSelect = document.getElementById('protocolSelect');
+            const protocol = protocolSelect ? protocolSelect.value : 'TCP';
             const fb = document.getElementById('stage1Feedback');
 
             if (!msg) {
                 fb.className = 'feedback-box error';
-                fb.innerText = '❌ ERROR: Transmission payload cannot be empty.';
+                fb.innerText = '❌ ERROR: Transmission payload cannot be empty. Please type a message.';
                 playSound(220, 'sawtooth', 0.25);
                 return;
             }
 
             if (!isDnsResolved) {
                 fb.className = 'feedback-box error';
-                fb.innerText = '❌ DNS FAILURE: Target IP unknown! Routers cannot route raw domain names without a DNS query resolving "supply.global-parts.org" to an IP address.';
+                fb.innerText = '❌ DNS FAILURE: Target IP unknown! Routers cannot route raw domain names without a DNS query resolving "supply.global-parts.org" to an IP address. Click the "1. Query DNS" button first.';
                 playSound(200, 'sawtooth', 0.3);
                 return;
             }
 
             if (protocol === 'RAW') {
                 fb.className = 'feedback-box error';
-                fb.innerText = '❌ PROTOCOL ERROR: Raw Broadcast lacks TCP/IP sequence headers and IP addressing! Networks cannot route unformatted data.';
+                fb.innerText = '❌ PROTOCOL ERROR: Raw Broadcast lacks TCP/IP sequence headers and IP addressing! Change Protocol Suite to TCP/IP.';
                 playSound(200, 'sawtooth', 0.3);
                 return;
             }
@@ -1615,7 +1608,6 @@
             fb.innerHTML = `✅ <strong>SUCCESS:</strong> Message decomposed into ${generatedPackets.length} TCP/IP packets with sequence headers, IPv4 addresses, and parity checksums.`;
             document.getElementById('btnNext1').removeAttribute('disabled');
             playSound(880, 'sine', 0.2);
-            setTimeout(() => playSound(1100, 'sine', 0.15), 100);
         }
 
         // ================= STAGE 2: LAN Diagnostics =================
@@ -1631,17 +1623,17 @@
             const wifiCircle = document.getElementById('wifiRangeCircle');
 
             if (mode === 'hub') {
-                label.textContent = "Legacy Hub";
-                sub.textContent = "Broadcasting (No MAC)";
-                wifiCircle.style.display = 'none';
+                if (label) label.textContent = "Legacy Hub";
+                if (sub) sub.textContent = "Broadcasting (No MAC)";
+                if (wifiCircle) wifiCircle.style.display = 'none';
             } else if (mode === 'switch') {
-                label.textContent = "Smart Switch";
-                sub.textContent = "Layer 2 MAC Filter";
-                wifiCircle.style.display = 'none';
+                if (label) label.textContent = "Smart Switch";
+                if (sub) sub.textContent = "Layer 2 MAC Filter";
+                if (wifiCircle) wifiCircle.style.display = 'none';
             } else if (mode === 'wifi') {
-                label.textContent = "Wi-Fi AP";
-                sub.textContent = "802.11 (65ft Range)";
-                wifiCircle.style.display = 'block';
+                if (label) label.textContent = "Wi-Fi AP";
+                if (sub) sub.textContent = "802.11 (65ft Range)";
+                if (wifiCircle) wifiCircle.style.display = 'block';
             }
 
             playSound(400, 'triangle', 0.08);
@@ -1659,7 +1651,7 @@
             } else if (selectedLanMode === 'wifi') {
                 log.innerHTML = `<span style="color:var(--neon-amber);">[WIFI DIAGNOSTIC] Access Point broadcast 802.11 radio waves. Printer and ERP Database connected (~30 ft).</span><br><span style="color:var(--neon-red);">[SIGNAL DROPPED] Branch Kiosk at 90 ft exceeded Wi-Fi's ~65 ft effective radius (Chapter 5 textbook specification).</span>`;
                 fb.className = 'feedback-box error';
-                fb.innerHTML = `⚠️ <strong>RANGE LIMITATION:</strong> As stated in Chapter 5, standard Wi-Fi signals attenuate beyond ~65 feet without repeaters. For core high-reliability LAN switching, use a wired <strong>Smart Switch</strong>.`;
+                fb.innerHTML = `⚠️ <strong>RANGE LIMITATION:</strong> As stated in Chapter 5, standard Wi-Fi signals attenuate beyond ~65 feet without repeaters. For core high-reliability LAN switching, select the wired <strong>Smart Switch</strong>.`;
                 playSound(240, 'sawtooth', 0.35);
             } else if (selectedLanMode === 'switch') {
                 log.innerHTML = `<span style="color:var(--neon-green);">[SWITCH SUCCESS] Layer 2 Switch inspected Destination MAC Header. Forwarded targeted frame ONLY to Port 2 (ERP Database).</span><br>[BANDWIDTH CLEAN] Port 1 (Printer) and Port 3 (Kiosk) remained free of collisions.`;
@@ -1667,7 +1659,6 @@
                 fb.innerHTML = `✅ <strong>CORRECT CONFIGURATION:</strong> The Smart Switch isolated network traffic, preventing broadcast collisions and preserving internal LAN bandwidth. Step 2 Complete!`;
                 document.getElementById('btnNext2').removeAttribute('disabled');
                 playSound(750, 'sine', 0.25);
-                setTimeout(() => playSound(950, 'triangle', 0.2), 120);
             }
         }
 
@@ -1704,14 +1695,12 @@
             fb.innerHTML = `✅ <strong>WAN TRANSMISSION SUCCESSFUL:</strong> Packets encapsulated via IPsec VPN and dynamically routed across Tier-1 Fiber-Optic and Broadband links! Due to different path latencies, packets arrived at the Extranet out of order.`;
             document.getElementById('btnNext3').removeAttribute('disabled');
             playSound(800, 'sine', 0.2);
-            setTimeout(() => playSound(1050, 'triangle', 0.25), 140);
             initReassemblyPuzzle();
         }
 
         // ================= STAGE 4: TCP Out-of-Order Puzzle =================
         function initReassemblyPuzzle() {
             if (generatedPackets.length === 0) {
-                // Fallback default
                 generatedPackets = [
                     { seq: 1, payload: "ORDER #9824: " },
                     { seq: 2, payload: "EXPEDITE " },
@@ -1725,7 +1714,7 @@
 
             // Scramble packets
             let scrambled = [...generatedPackets];
-            while (scrambled.every((p, idx) => p.seq === idx + 1) && scrambled.length > 1) {
+            if (scrambled.length > 1) {
                 scrambled.sort(() => Math.random() - 0.5);
             }
 
@@ -1758,13 +1747,14 @@
 
         function placeIntoSlot(slotNum) {
             if (selectedPuzzlePacket === null) {
-                // If user clicks a filled slot, remove it back to pool
+                // If user clicks a filled slot, return it to pool
                 if (slotPlacements[slotNum]) {
                     const returnSeq = slotPlacements[slotNum];
                     delete slotPlacements[slotNum];
                     document.getElementById(`slotContent-${slotNum}`).innerText = "[EMPTY]";
                     document.getElementById(`slot-${slotNum}`).classList.remove('filled');
-                    document.getElementById(`pktElem-${returnSeq}`).style.display = 'flex';
+                    const returnElem = document.getElementById(`pktElem-${returnSeq}`);
+                    if (returnElem) returnElem.style.display = 'flex';
                     playSound(350, 'sine', 0.1);
                     updateLiveReconstructedString();
                 }
@@ -1783,9 +1773,12 @@
             // Assign to new slot
             slotPlacements[slotNum] = selectedPuzzlePacket;
             const targetPkt = generatedPackets.find(p => p.seq === selectedPuzzlePacket);
-            document.getElementById(`slotContent-${slotNum}`).innerText = `"${targetPkt.payload}" (SEQ #${targetPkt.seq})`;
-            document.getElementById(`slot-${slotNum}`).classList.add('filled');
-            document.getElementById(`pktElem-${selectedPuzzlePacket}`).style.display = 'none';
+            if (targetPkt) {
+                document.getElementById(`slotContent-${slotNum}`).innerText = `"${targetPkt.payload}" (SEQ #${targetPkt.seq})`;
+                document.getElementById(`slot-${slotNum}`).classList.add('filled');
+                const selectedElem = document.getElementById(`pktElem-${selectedPuzzlePacket}`);
+                if (selectedElem) selectedElem.style.display = 'none';
+            }
 
             selectedPuzzlePacket = null;
             document.querySelectorAll('.puzzle-packet').forEach(el => el.classList.remove('selected-for-move'));
@@ -1798,7 +1791,7 @@
             for (let i = 1; i <= generatedPackets.length; i++) {
                 if (slotPlacements[i]) {
                     const p = generatedPackets.find(item => item.seq === slotPlacements[i]);
-                    str += p.payload;
+                    str += p ? p.payload : '';
                 } else {
                     str += " [ ... ] ";
                 }
@@ -1831,12 +1824,11 @@
                 }
             }
 
-            // Perfect reassembly
+            // Valid
             fb.className = 'feedback-box success';
             fb.innerHTML = `✅ <strong>TCP REASSEMBLY VERIFIED:</strong> Sequence headers matched successfully! Checksum validated: Data stream re-synthesized without bit corruption.`;
             document.getElementById('btnNext4').removeAttribute('disabled');
             playSound(880, 'sine', 0.25);
-            setTimeout(() => playSound(1200, 'sine', 0.25), 120);
         }
 
         // ================= STAGE 5: Strategy Check Quiz =================
@@ -1878,10 +1870,10 @@
         // ================= STAGE 6: Certificate Generation =================
         function renderOfficialCertificate() {
             const input = document.getElementById('certStudentName');
-            const name = input.value.trim();
+            const name = input ? input.value.trim() : '';
             if (!name) {
                 alert("Please enter your full name to generate your verified certificate.");
-                input.focus();
+                if (input) input.focus();
                 return;
             }
 
@@ -1900,10 +1892,9 @@
 
             playSound(780, 'sine', 0.3);
             setTimeout(() => playSound(1050, 'sine', 0.4), 150);
-            setTimeout(() => playSound(1350, 'triangle', 0.5), 300);
         }
 
-        // Initialize on DOM load
+        // Initial setup
         window.addEventListener('DOMContentLoaded', () => {
             initVocab();
         });
