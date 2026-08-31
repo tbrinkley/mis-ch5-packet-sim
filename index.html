@@ -1365,4 +1365,548 @@
                             has demonstrated mastery in <strong>Networking & Communications Infrastructure</strong>, successfully configuring TCP/IP packet framing, resolving DNS records, mitigating LAN Hub collisions via Layer 2 Switching, executing multi-path WAN packet switching, and reconstructing out-of-order transmissions using TCP sequence headers.
                         </div>
 
-                        <div class="cert-skills-ba
+                        <div class="cert-skills-badge-list">
+                            <div class="cert-skill-tag">✓ Packet Framing & MTU Chunking</div>
+                            <div class="cert-skill-tag">✓ Hub Collision vs Switch Filtering</div>
+                            <div class="cert-skill-tag">✓ WAN Router & VPN Gateway Config</div>
+                            <div class="cert-skill-tag">✓ Out-of-Order TCP Buffer Sorting</div>
+                            <div class="cert-skill-tag">✓ Intranet / Extranet Architectures</div>
+                            <div class="cert-skill-tag">✓ Metcalfe's Law Value Modeling</div>
+                        </div>
+
+                        <div class="cert-footer-flex">
+                            <div style="text-align: left; font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--neon-amber);">
+                                <div><strong>COMPLETION TIMESTAMP:</strong></div>
+                                <div id="certTimestampText">2026-08-30 16:45:12.894 UTC</div>
+                                <div style="color: #64748b; font-size: 0.65rem; margin-top: 2px;">AUTHENTICATION: BCC-MIS-PASS-SEC88</div>
+                            </div>
+
+                            <div style="text-align: right;">
+                                <div class="cert-sig-render">Timothy Brinkley</div>
+                                <div style="height: 1px; width: 160px; background: #64748b; margin: 2px 0 3px auto;"></div>
+                                <div style="font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase;">Timothy Brinkley, Instructor</div>
+                                <div style="font-size: 0.65rem; color: #64748b;">Barstow Community College</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Screenshot Notice (No Print Button Allowed) -->
+                    <div class="canvas-screenshot-warning">
+                        <span style="font-size: 1.5rem;">📸</span>
+                        <span><strong>CANVAS SUBMISSION NOTICE:</strong> Do not print this page. Take a full screenshot of this verified certificate and upload the image file to your Canvas assignment dropbox.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for 21 Vocabulary Terms -->
+    <div class="modal-overlay" id="vocabModal" onclick="toggleVocabModal(false)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <h3 style="font-family: 'Orbitron'; font-size: 1.05rem; color: var(--neon-blue);">Chapter 5 Vocabulary (21 Terms)</h3>
+                <button class="close-btn" onclick="toggleVocabModal(false)">&times;</button>
+            </div>
+            <div class="modal-scrollable" id="vocabListTarget">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Engine -->
+    <script>
+        // Web Audio Synthesizer (Zero External Dependencies)
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(freq, type, duration, vol = 0.08) {
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        // Vocabulary Data from Specs
+        const VOCAB_DATA = [
+            { term: "1. Network", def: "Two or more computers/devices linked together to share resources." },
+            { term: "2. Internet", def: "The global system of interconnected computer networks." },
+            { term: "3. ARPANET", def: "The early packet-switching network funded by the US DoD; precursor to the Internet." },
+            { term: "4. TCP/IP", def: "Transmission Control Protocol/Internet Protocol; the fundamental communication language of the Internet." },
+            { term: "5. Packet", def: "A small unit of data sent over a network." },
+            { term: "6. Packet Switching", def: "The routing of data in packets over a network to optimize bandwidth." },
+            { term: "7. IP Address", def: "A unique string of numbers identifying every computer on a network." },
+            { term: "8. Domain Name", def: "A human-readable name associated with an IP address (e.g., google.com)." },
+            { term: "9. DNS (Domain Name System)", def: "The directory that translates domain names into IP addresses." },
+            { term: "10. Hub", def: "A simple network device connecting multiple computers, broadcasting data to all ports indiscriminately." },
+            { term: "11. Switch", def: "A smart device that connects devices and forwards data only to the specific target device." },
+            { term: "12. Router", def: "A device that connects multiple networks together and routes packets to their destinations." },
+            { term: "13. Intranet", def: "A private, internal corporate network used to securely share company information." },
+            { term: "14. Extranet", def: "An intranet that allows authorized outside users (like vendors or partners) partial access." },
+            { term: "15. VPN (Virtual Private Network)", def: "A secure, encrypted connection established over a public network." },
+            { term: "16. LAN (Local Area Network)", def: "A network connecting computers within a local, geographically confined area." },
+            { term: "17. WAN (Wide Area Network)", def: "A network spanning a large geographic distance, often connecting multiple LANs." },
+            { term: "18. Client-Server", def: "A network architecture where client devices request services/data from centralized servers." },
+            { term: "19. Broadband", def: "High-speed internet access that is always on." },
+            { term: "20. Fiber-Optic", def: "Technology that transmits data as pulses of light through glass or plastic fibers." },
+            { term: "21. Wi-Fi", def: "The standard for wireless local area networking (IEEE 802.11)." }
+        ];
+
+        // Global State
+        let currentUnlockedStage = 1;
+        let activeStageIndex = 1;
+        let isDnsResolved = false;
+        let generatedPackets = [];
+        let selectedLanMode = 'hub';
+        let selectedPuzzlePacket = null;
+        let slotPlacements = {};
+        let quizAnswers = { 1: null, 2: null, 3: null };
+
+        // Initialize Vocabulary Modal
+        function initVocab() {
+            const list = document.getElementById('vocabListTarget');
+            list.innerHTML = VOCAB_DATA.map(v => `
+                <div class="vocab-entry">
+                    <strong>${v.term}</strong>
+                    <p>${v.def}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleVocabModal(show) {
+            const modal = document.getElementById('vocabModal');
+            if (show) {
+                modal.classList.add('active');
+                playSound(440, 'sine', 0.1);
+            } else {
+                modal.classList.remove('active');
+                playSound(330, 'sine', 0.1);
+            }
+        }
+
+        // Navigation Engine
+        function navigateToStage(stageNum) {
+            if (stageNum > currentUnlockedStage) {
+                playSound(200, 'sawtooth', 0.15);
+                return;
+            }
+            activeStageIndex = stageNum;
+            document.querySelectorAll('.sim-stage').forEach(el => el.classList.remove('active'));
+            document.getElementById(`stage${stageNum}`).classList.add('active');
+            updateStepperUI();
+            playSound(520, 'sine', 0.08);
+        }
+
+        function advanceToStage(nextNum) {
+            if (nextNum > currentUnlockedStage) {
+                currentUnlockedStage = nextNum;
+            }
+            navigateToStage(nextNum);
+            playSound(660, 'triangle', 0.2);
+        }
+
+        function updateStepperUI() {
+            for (let i = 1; i <= 6; i++) {
+                const node = document.getElementById(`step${iNavId(i)}`);
+                node.classList.remove('active', 'completed', 'locked');
+                if (i === activeStageIndex) {
+                    node.classList.add('active');
+                } else if (i < currentUnlockedStage) {
+                    node.classList.add('completed');
+                } else if (i > currentUnlockedStage) {
+                    node.classList.add('locked');
+                }
+            }
+        }
+
+        function iNavId(i) {
+            return `${i}Nav`;
+        }
+
+        // ================= STAGE 1: DNS & Packetization =================
+        function resolveDnsQuery() {
+            const pill = document.getElementById('dnsStatusPill');
+            pill.className = 'dns-status-pill resolved';
+            pill.innerHTML = `✓ DNS RESOLVED: supply.global-parts.org ➔ <strong>198.51.100.25</strong>`;
+            isDnsResolved = true;
+            playSound(780, 'sine', 0.15);
+        }
+
+        function stringToBinary(str) {
+            return str.split('').map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
+        }
+
+        function validateAndGeneratePackets() {
+            const msg = document.getElementById('msgInput').value.trim();
+            const protocol = document.getElementById('protocolSelect').value;
+            const fb = document.getElementById('stage1Feedback');
+
+            if (!msg) {
+                fb.className = 'feedback-box error';
+                fb.innerText = '❌ ERROR: Transmission payload cannot be empty.';
+                playSound(220, 'sawtooth', 0.25);
+                return;
+            }
+
+            if (!isDnsResolved) {
+                fb.className = 'feedback-box error';
+                fb.innerText = '❌ DNS FAILURE: Target IP unknown! Routers cannot route raw domain names without a DNS query resolving "supply.global-parts.org" to an IP address.';
+                playSound(200, 'sawtooth', 0.3);
+                return;
+            }
+
+            if (protocol === 'RAW') {
+                fb.className = 'feedback-box error';
+                fb.innerText = '❌ PROTOCOL ERROR: Raw Broadcast lacks TCP/IP sequence headers and IP addressing! Networks cannot route unformatted data.';
+                playSound(200, 'sawtooth', 0.3);
+                return;
+            }
+
+            // Valid - Chunk message into 4-5 packets
+            document.getElementById('binaryStreamBox').innerText = stringToBinary(msg);
+            const chunkSize = Math.max(3, Math.ceil(msg.length / 5));
+            generatedPackets = [];
+            let seq = 1;
+            for (let i = 0; i < msg.length; i += chunkSize) {
+                const chunk = msg.slice(i, i + chunkSize);
+                generatedPackets.push({
+                    seq: seq,
+                    srcIp: "192.168.1.10",
+                    dstIp: "198.51.100.25",
+                    payload: chunk,
+                    checksum: "0x" + Math.floor(Math.random() * 65535).toString(16).toUpperCase().padStart(4, '0')
+                });
+                seq++;
+            }
+
+            document.getElementById('packetCountBadge').innerText = `${generatedPackets.length} Packets Formed`;
+            
+            const pGrid = document.getElementById('stage1PacketsDisplay');
+            pGrid.innerHTML = generatedPackets.map(p => `
+                <div class="packet-chip">
+                    <div class="packet-chip-header">
+                        <span>TCP PACKET #${p.seq}</span>
+                        <span>${p.checksum}</span>
+                    </div>
+                    <div style="font-size:0.7rem; color:var(--text-secondary);">SRC: ${p.srcIp}</div>
+                    <div style="font-size:0.7rem; color:var(--text-secondary);">DST: ${p.dstIp}</div>
+                    <div style="margin-top:4px; font-weight:bold; color:var(--neon-blue);">"${p.payload}"</div>
+                </div>
+            `).join('');
+
+            fb.className = 'feedback-box success';
+            fb.innerHTML = `✅ <strong>SUCCESS:</strong> Message decomposed into ${generatedPackets.length} TCP/IP packets with sequence headers, IPv4 addresses, and parity checksums.`;
+            document.getElementById('btnNext1').removeAttribute('disabled');
+            playSound(880, 'sine', 0.2);
+            setTimeout(() => playSound(1100, 'sine', 0.15), 100);
+        }
+
+        // ================= STAGE 2: LAN Diagnostics =================
+        function setLanHardwareMode(mode) {
+            selectedLanMode = mode;
+            document.querySelectorAll('.hw-card-btn').forEach(b => b.classList.remove('selected'));
+            
+            const btn = document.getElementById(`btnHw${mode.charAt(0).toUpperCase() + mode.slice(1)}`);
+            if (btn) btn.classList.add('selected');
+
+            const label = document.getElementById('midHwSvgLabel');
+            const sub = document.getElementById('midHwSvgSub');
+            const wifiCircle = document.getElementById('wifiRangeCircle');
+
+            if (mode === 'hub') {
+                label.textContent = "Legacy Hub";
+                sub.textContent = "Broadcasting (No MAC)";
+                wifiCircle.style.display = 'none';
+            } else if (mode === 'switch') {
+                label.textContent = "Smart Switch";
+                sub.textContent = "Layer 2 MAC Filter";
+                wifiCircle.style.display = 'none';
+            } else if (mode === 'wifi') {
+                label.textContent = "Wi-Fi AP";
+                sub.textContent = "802.11 (65ft Range)";
+                wifiCircle.style.display = 'block';
+            }
+
+            playSound(400, 'triangle', 0.08);
+        }
+
+        function runLanHardwareTest() {
+            const fb = document.getElementById('stage2Feedback');
+            const log = document.getElementById('lanConsoleLog');
+
+            if (selectedLanMode === 'hub') {
+                log.innerHTML = `<span style="color:var(--neon-red);">[COLLISION WARNING] Hub forwarded frame to ALL physical ports (Printer, ERP Database, Kiosk)!</span><br>[COLLISION] Simultaneous transmission detected! Network bandwidth saturated by broadcast storms.`;
+                fb.className = 'feedback-box error';
+                fb.innerHTML = `❌ <strong>TRIAL ERROR (HUB COLLISION):</strong> A Hub has no MAC intelligence and repeats every frame indiscriminately. This creates collision domains and security risks. Switch to a <strong>Smart Switch</strong> to isolate port forwarding.`;
+                playSound(180, 'sawtooth', 0.4);
+            } else if (selectedLanMode === 'wifi') {
+                log.innerHTML = `<span style="color:var(--neon-amber);">[WIFI DIAGNOSTIC] Access Point broadcast 802.11 radio waves. Printer and ERP Database connected (~30 ft).</span><br><span style="color:var(--neon-red);">[SIGNAL DROPPED] Branch Kiosk at 90 ft exceeded Wi-Fi's ~65 ft effective radius (Chapter 5 textbook specification).</span>`;
+                fb.className = 'feedback-box error';
+                fb.innerHTML = `⚠️ <strong>RANGE LIMITATION:</strong> As stated in Chapter 5, standard Wi-Fi signals attenuate beyond ~65 feet without repeaters. For core high-reliability LAN switching, use a wired <strong>Smart Switch</strong>.`;
+                playSound(240, 'sawtooth', 0.35);
+            } else if (selectedLanMode === 'switch') {
+                log.innerHTML = `<span style="color:var(--neon-green);">[SWITCH SUCCESS] Layer 2 Switch inspected Destination MAC Header. Forwarded targeted frame ONLY to Port 2 (ERP Database).</span><br>[BANDWIDTH CLEAN] Port 1 (Printer) and Port 3 (Kiosk) remained free of collisions.`;
+                fb.className = 'feedback-box success';
+                fb.innerHTML = `✅ <strong>CORRECT CONFIGURATION:</strong> The Smart Switch isolated network traffic, preventing broadcast collisions and preserving internal LAN bandwidth. Step 2 Complete!`;
+                document.getElementById('btnNext2').removeAttribute('disabled');
+                playSound(750, 'sine', 0.25);
+                setTimeout(() => playSound(950, 'triangle', 0.2), 120);
+            }
+        }
+
+        // ================= STAGE 3: WAN & Router Diagnostics =================
+        function runWanSimulation() {
+            const dev = document.getElementById('wanDeviceSelect').value;
+            const sec = document.getElementById('wanSecuritySelect').value;
+            const path = document.getElementById('wanPathEngine').value;
+            const fb = document.getElementById('stage3Feedback');
+
+            if (dev === 'switch_err') {
+                fb.className = 'feedback-box error';
+                fb.innerText = '❌ ROUTING FAILURE: Layer 2 Switches cannot route packets between different network subnets (WAN / Internet). Only a Layer 3 Router can inspect IP headers and cross network boundaries!';
+                playSound(200, 'sawtooth', 0.35);
+                return;
+            }
+
+            if (sec === 'plain') {
+                fb.className = 'feedback-box error';
+                fb.innerText = '❌ SECURITY COMPROMISED: Transmitting sensitive enterprise supply chain orders in plaintext across the unencrypted public Internet violates corporate data governance! Enable a secure VPN tunnel.';
+                playSound(220, 'sawtooth', 0.35);
+                return;
+            }
+
+            if (path === 'single') {
+                fb.className = 'feedback-box error';
+                fb.innerText = '⚠️ BOTTLENECK: Single-circuit routing congested the circuit and dropped packets. Enable "Dynamic Packet Switching" to route across redundant fiber-optic & broadband pathways.';
+                playSound(240, 'sawtooth', 0.3);
+                return;
+            }
+
+            // Valid WAN
+            fb.className = 'feedback-box success';
+            fb.innerHTML = `✅ <strong>WAN TRANSMISSION SUCCESSFUL:</strong> Packets encapsulated via IPsec VPN and dynamically routed across Tier-1 Fiber-Optic and Broadband links! Due to different path latencies, packets arrived at the Extranet out of order.`;
+            document.getElementById('btnNext3').removeAttribute('disabled');
+            playSound(800, 'sine', 0.2);
+            setTimeout(() => playSound(1050, 'triangle', 0.25), 140);
+            initReassemblyPuzzle();
+        }
+
+        // ================= STAGE 4: TCP Out-of-Order Puzzle =================
+        function initReassemblyPuzzle() {
+            if (generatedPackets.length === 0) {
+                // Fallback default
+                generatedPackets = [
+                    { seq: 1, payload: "ORDER #9824: " },
+                    { seq: 2, payload: "EXPEDITE " },
+                    { seq: 3, payload: "500 SMART " },
+                    { seq: 4, payload: "SENSORS" }
+                ];
+            }
+
+            slotPlacements = {};
+            selectedPuzzlePacket = null;
+
+            // Scramble packets
+            let scrambled = [...generatedPackets];
+            while (scrambled.every((p, idx) => p.seq === idx + 1) && scrambled.length > 1) {
+                scrambled.sort(() => Math.random() - 0.5);
+            }
+
+            const pool = document.getElementById('disorderedPool');
+            pool.innerHTML = scrambled.map(p => `
+                <div class="puzzle-packet" id="pktElem-${p.seq}" onclick="selectPuzzlePacket(${p.seq})">
+                    <span style="font-size:0.65rem; color:var(--neon-amber);">SEQ #${p.seq}</span>
+                    <strong style="color:#fff;">"${p.payload}"</strong>
+                </div>
+            `).join('');
+
+            const slots = document.getElementById('tcpSlotsContainer');
+            slots.innerHTML = generatedPackets.map((_, idx) => `
+                <div class="tcp-slot" id="slot-${idx + 1}" onclick="placeIntoSlot(${idx + 1})">
+                    <span class="slot-seq-tag">BUFFER SLOT #${idx + 1}</span>
+                    <div id="slotContent-${idx + 1}" style="font-size:0.8rem; font-weight:bold; color:var(--text-muted); margin-top:4px;">[EMPTY]</div>
+                </div>
+            `).join('');
+
+            document.getElementById('assembledTextPreview').innerText = "AWAITING COMPLETE SEQUENCING...";
+        }
+
+        function selectPuzzlePacket(seq) {
+            selectedPuzzlePacket = seq;
+            document.querySelectorAll('.puzzle-packet').forEach(el => el.classList.remove('selected-for-move'));
+            const elem = document.getElementById(`pktElem-${seq}`);
+            if (elem) elem.classList.add('selected-for-move');
+            playSound(500, 'sine', 0.08);
+        }
+
+        function placeIntoSlot(slotNum) {
+            if (selectedPuzzlePacket === null) {
+                // If user clicks a filled slot, remove it back to pool
+                if (slotPlacements[slotNum]) {
+                    const returnSeq = slotPlacements[slotNum];
+                    delete slotPlacements[slotNum];
+                    document.getElementById(`slotContent-${slotNum}`).innerText = "[EMPTY]";
+                    document.getElementById(`slot-${slotNum}`).classList.remove('filled');
+                    document.getElementById(`pktElem-${returnSeq}`).style.display = 'flex';
+                    playSound(350, 'sine', 0.1);
+                    updateLiveReconstructedString();
+                }
+                return;
+            }
+
+            // Remove if this packet was in another slot
+            for (let s in slotPlacements) {
+                if (slotPlacements[s] === selectedPuzzlePacket) {
+                    delete slotPlacements[s];
+                    document.getElementById(`slotContent-${s}`).innerText = "[EMPTY]";
+                    document.getElementById(`slot-${s}`).classList.remove('filled');
+                }
+            }
+
+            // Assign to new slot
+            slotPlacements[slotNum] = selectedPuzzlePacket;
+            const targetPkt = generatedPackets.find(p => p.seq === selectedPuzzlePacket);
+            document.getElementById(`slotContent-${slotNum}`).innerText = `"${targetPkt.payload}" (SEQ #${targetPkt.seq})`;
+            document.getElementById(`slot-${slotNum}`).classList.add('filled');
+            document.getElementById(`pktElem-${selectedPuzzlePacket}`).style.display = 'none';
+
+            selectedPuzzlePacket = null;
+            document.querySelectorAll('.puzzle-packet').forEach(el => el.classList.remove('selected-for-move'));
+            playSound(650, 'triangle', 0.1);
+            updateLiveReconstructedString();
+        }
+
+        function updateLiveReconstructedString() {
+            let str = "";
+            for (let i = 1; i <= generatedPackets.length; i++) {
+                if (slotPlacements[i]) {
+                    const p = generatedPackets.find(item => item.seq === slotPlacements[i]);
+                    str += p.payload;
+                } else {
+                    str += " [ ... ] ";
+                }
+            }
+            document.getElementById('assembledTextPreview').innerText = str;
+        }
+
+        function resetReassemblyPuzzle() {
+            initReassemblyPuzzle();
+            document.getElementById('stage4Feedback').className = 'feedback-box';
+            playSound(300, 'sawtooth', 0.15);
+        }
+
+        function verifyTcpReassembly() {
+            const fb = document.getElementById('stage4Feedback');
+            const totalSlots = generatedPackets.length;
+
+            for (let i = 1; i <= totalSlots; i++) {
+                if (!slotPlacements[i]) {
+                    fb.className = 'feedback-box error';
+                    fb.innerText = `❌ TCP INCOMPLETE: Buffer slot #${i} is empty. All packet fragments must be buffered before reassembly.`;
+                    playSound(200, 'sawtooth', 0.25);
+                    return;
+                }
+                if (slotPlacements[i] !== i) {
+                    fb.className = 'feedback-box error';
+                    fb.innerText = `❌ SEQUENCE MISMATCH: Packet SEQ #${slotPlacements[i]} is in Slot #${i}! TCP Checksum failed due to out-of-order alignment. Re-align by numerical sequence.`;
+                    playSound(220, 'sawtooth', 0.3);
+                    return;
+                }
+            }
+
+            // Perfect reassembly
+            fb.className = 'feedback-box success';
+            fb.innerHTML = `✅ <strong>TCP REASSEMBLY VERIFIED:</strong> Sequence headers matched successfully! Checksum validated: Data stream re-synthesized without bit corruption.`;
+            document.getElementById('btnNext4').removeAttribute('disabled');
+            playSound(880, 'sine', 0.25);
+            setTimeout(() => playSound(1200, 'sine', 0.25), 120);
+        }
+
+        // ================= STAGE 5: Strategy Check Quiz =================
+        function handleQuizChoice(btnElem, qNum, choiceIndex) {
+            const card = btnElem.closest('.quiz-item');
+            const correctIndex = parseInt(card.getAttribute('data-correct'));
+            const allBtns = card.querySelectorAll('.quiz-choice-btn');
+            allBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+
+            if (choiceIndex === correctIndex) {
+                btnElem.classList.add('correct');
+                quizAnswers[qNum] = true;
+                playSound(750, 'sine', 0.12);
+            } else {
+                btnElem.classList.add('wrong');
+                quizAnswers[qNum] = false;
+                playSound(200, 'sawtooth', 0.2);
+            }
+
+            evalQuizProgress();
+        }
+
+        function evalQuizProgress() {
+            const correctCount = Object.values(quizAnswers).filter(v => v === true).length;
+            const tracker = document.getElementById('quizScoreTracker');
+            tracker.innerText = `Score: ${correctCount} / 3 Correct`;
+
+            const fb = document.getElementById('stage5Feedback');
+            if (correctCount === 3) {
+                tracker.style.color = "var(--neon-green)";
+                tracker.innerText = `✓ ALL CONCEPTS VERIFIED (3/3)`;
+                fb.className = 'feedback-box success';
+                fb.innerHTML = `✅ <strong>EXCELLENT STRATEGIC SYNTHESIS:</strong> You have linked networking hardware mechanisms directly to Metcalfe's Law, extranet architectures, and protocol standardization.`;
+                document.getElementById('btnNext5').removeAttribute('disabled');
+                playSound(900, 'triangle', 0.3);
+            }
+        }
+
+        // ================= STAGE 6: Certificate Generation =================
+        function renderOfficialCertificate() {
+            const input = document.getElementById('certStudentName');
+            const name = input.value.trim();
+            if (!name) {
+                alert("Please enter your full name to generate your verified certificate.");
+                input.focus();
+                return;
+            }
+
+            const nameDisplay = document.getElementById('certNameDisplay');
+            nameDisplay.innerText = name.toUpperCase();
+            nameDisplay.setAttribute('data-text', name.toUpperCase());
+
+            const now = new Date();
+            const pad = (n, l=2) => String(n).padStart(l, '0');
+            const dateStr = `${now.getUTCFullYear()}-${pad(now.getUTCMonth()+1)}-${pad(now.getUTCDate())} ` +
+                            `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}.${pad(now.getUTCMilliseconds(), 3)} UTC`;
+            document.getElementById('certTimestampText').innerText = dateStr;
+
+            document.getElementById('nameInputWrapper').style.display = 'none';
+            document.getElementById('officialCertFrame').style.display = 'block';
+
+            playSound(780, 'sine', 0.3);
+            setTimeout(() => playSound(1050, 'sine', 0.4), 150);
+            setTimeout(() => playSound(1350, 'triangle', 0.5), 300);
+        }
+
+        // Initialize on DOM load
+        window.addEventListener('DOMContentLoaded', () => {
+            initVocab();
+        });
+    </script>
+</body>
+</html>
