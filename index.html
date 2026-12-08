@@ -12,21 +12,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
     <!-- Google Analytics 4 (EDDI) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-73MT2SKH8F"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
       }
       window.gtag = window.gtag || gtag;
-      if (
-        window.location.protocol !== 'file:' &&
-        window.location.hostname !== 'localhost' &&
-        window.location.hostname !== '127.0.0.1'
-      ) {
+      (function () {
+        var isLocalPreview =
+          window.location.protocol === 'file:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
+        window.__ga4Enabled = !isLocalPreview;
+        if (isLocalPreview) return;
+
+        var gtagScript = document.createElement('script');
+        gtagScript.async = true;
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-73MT2SKH8F';
+        document.head.appendChild(gtagScript);
+
         gtag('js', new Date());
         gtag('config', 'G-73MT2SKH8F');
-      }
+      })();
     </script>
     
     <style>
@@ -1491,6 +1498,128 @@
         let slotPlacements = {};
         let quizAnswers = { 1: null, 2: null, 3: null };
 
+        // =========================================================================
+        // GOOGLE ANALYTICS 4 (GA4) — STANDARDIZED MULTI-COURSE LAB TRACKING
+        // =========================================================================
+        const GA4_CONFIG = {
+            courseName: 'CBIS 13',
+            labName: 'Packet Switching & Hardware Visualizer',
+            labMode: 'standard',
+            totalMilestones: 5,
+            completeStorageKey: 'mis_ch5_packet_sim_ga4_lab_complete_v1'
+        };
+
+        const ga4CompletedStages = new Set();
+        const ga4ProgressSentMilestones = new Set();
+        let ga4HighestLevelNum = 0;
+        let ga4LabCompleteSentInSession = false;
+        let ga4CertificateDownloaded = false;
+
+        // Active elapsed time tracker (pauses while tab is hidden)
+        let activeElapsedMs = 0;
+        let activeSegmentStart = document.hidden ? null : Date.now();
+
+        function syncActiveElapsedTimer() {
+            const now = Date.now();
+            if (document.hidden) {
+                if (activeSegmentStart !== null) {
+                    activeElapsedMs += Math.max(0, now - activeSegmentStart);
+                    activeSegmentStart = null;
+                }
+            } else if (activeSegmentStart === null) {
+                activeSegmentStart = now;
+            }
+        }
+
+        document.addEventListener('visibilitychange', syncActiveElapsedTimer);
+
+        function getActiveElapsedSeconds() {
+            let totalMs = activeElapsedMs;
+            if (!document.hidden && activeSegmentStart !== null) {
+                totalMs += Math.max(0, Date.now() - activeSegmentStart);
+            }
+            return Math.max(0, Math.round(totalMs / 1000));
+        }
+
+        function getHighestLevelLabel() {
+            const highestLevel = Math.max(0, Math.min(GA4_CONFIG.totalMilestones, ga4HighestLevelNum));
+            return `Level ${highestLevel}`;
+        }
+
+        function getNormalizedLabScore() {
+            const earned = ga4CompletedStages.size;
+            return Math.max(0, Math.min(100, Math.round((earned / GA4_CONFIG.totalMilestones) * 1000) / 10));
+        }
+
+        function hasStoredLabCompleteFlag() {
+            try {
+                return window.localStorage.getItem(GA4_CONFIG.completeStorageKey) === 'true';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function persistLabCompleteFlag() {
+            try {
+                window.localStorage.setItem(GA4_CONFIG.completeStorageKey, 'true');
+            } catch (e) {
+                // Ignore storage restrictions in private browsing or embedded sandboxes
+            }
+        }
+
+        // Build ONLY the 5 standardized non-PII Custom Dimensions (FERPA-safe)
+        function buildGa4BaseDimensions(certificateDownloadedOverride) {
+            const downloaded =
+                typeof certificateDownloadedOverride === 'boolean'
+                    ? certificateDownloadedOverride
+                    : ga4CertificateDownloaded;
+            return {
+                course_name: GA4_CONFIG.courseName,
+                lab_name: GA4_CONFIG.labName,
+                lab_highest_level: getHighestLevelLabel(),
+                lab_mode: GA4_CONFIG.labMode,
+                lab_certificate_downloaded: downloaded ? 'yes' : 'no'
+            };
+        }
+
+        function sendGa4Event(eventName, params) {
+            if (!window.__ga4Enabled || typeof window.gtag !== 'function') return false;
+            window.gtag('event', eventName, params);
+            return true;
+        }
+
+        // Fire once each time a student newly completes a milestone (5 dimensions only; no metrics)
+        function trackGa4LabProgress(stageNumber) {
+            ga4CompletedStages.add(stageNumber);
+            if (stageNumber > ga4HighestLevelNum) {
+                ga4HighestLevelNum = stageNumber;
+            }
+            if (ga4ProgressSentMilestones.has(stageNumber)) return;
+            ga4ProgressSentMilestones.add(stageNumber);
+            sendGa4Event('lab_progress', buildGa4BaseDimensions());
+        }
+
+        // Fire ONCE when the entire lab is finished (guarded by localStorage + session flag)
+        function trackGa4LabCompleteOnce() {
+            if (ga4CompletedStages.size < GA4_CONFIG.totalMilestones) return;
+            if (ga4LabCompleteSentInSession || hasStoredLabCompleteFlag()) return;
+            const sent = sendGa4Event('lab_complete', {
+                ...buildGa4BaseDimensions(),
+                lab_score: getNormalizedLabScore(),
+                time_spent: getActiveElapsedSeconds()
+            });
+            if (sent) {
+                ga4LabCompleteSentInSession = true;
+                persistLabCompleteFlag();
+            }
+        }
+
+        // Fire when student generates/exports certificate (5 dimensions with lab_certificate_downloaded: "yes"; no metrics, no PII)
+        function trackGa4CertificateDownload() {
+            ga4CertificateDownloaded = true;
+            sendGa4Event('certificate_download', buildGa4BaseDimensions(true));
+        }
+
         // Initialize Vocabulary
         function initVocab() {
             const list = document.getElementById('vocabListTarget');
@@ -1628,6 +1757,7 @@
             fb.className = 'feedback-box success';
             fb.innerHTML = `✅ <strong>SUCCESS:</strong> Message decomposed into ${generatedPackets.length} TCP/IP packets with sequence headers, IPv4 addresses, and parity checksums.`;
             document.getElementById('btnNext1').removeAttribute('disabled');
+            trackGa4LabProgress(1);
             playSound(880, 'sine', 0.2);
         }
 
@@ -1679,6 +1809,7 @@
                 fb.className = 'feedback-box success';
                 fb.innerHTML = `✅ <strong>CORRECT CONFIGURATION:</strong> The Smart Switch isolated network traffic, preventing broadcast collisions and preserving internal LAN bandwidth. Step 2 Complete!`;
                 document.getElementById('btnNext2').removeAttribute('disabled');
+                trackGa4LabProgress(2);
                 playSound(750, 'sine', 0.25);
             }
         }
@@ -1715,6 +1846,7 @@
             fb.className = 'feedback-box success';
             fb.innerHTML = `✅ <strong>WAN TRANSMISSION SUCCESSFUL:</strong> Packets encapsulated via IPsec VPN and dynamically routed across Tier-1 Fiber-Optic and Broadband links! Due to different path latencies, packets arrived at the Extranet out of order.`;
             document.getElementById('btnNext3').removeAttribute('disabled');
+            trackGa4LabProgress(3);
             playSound(800, 'sine', 0.2);
             initReassemblyPuzzle();
         }
@@ -1849,6 +1981,7 @@
             fb.className = 'feedback-box success';
             fb.innerHTML = `✅ <strong>TCP REASSEMBLY VERIFIED:</strong> Sequence headers matched successfully! Checksum validated: Data stream re-synthesized without bit corruption.`;
             document.getElementById('btnNext4').removeAttribute('disabled');
+            trackGa4LabProgress(4);
             playSound(880, 'sine', 0.25);
         }
 
@@ -1884,6 +2017,8 @@
                 fb.className = 'feedback-box success';
                 fb.innerHTML = `✅ <strong>EXCELLENT STRATEGIC SYNTHESIS:</strong> You have linked networking hardware mechanisms directly to Metcalfe's Law, extranet architectures, and protocol standardization.`;
                 document.getElementById('btnNext5').removeAttribute('disabled');
+                trackGa4LabProgress(5);
+                trackGa4LabCompleteOnce();
                 playSound(900, 'triangle', 0.3);
             }
         }
@@ -1910,6 +2045,9 @@
 
             document.getElementById('nameInputWrapper').style.display = 'none';
             document.getElementById('officialCertFrame').style.display = 'block';
+
+            trackGa4LabCompleteOnce();
+            trackGa4CertificateDownload();
 
             playSound(780, 'sine', 0.3);
             setTimeout(() => playSound(1050, 'sine', 0.4), 150);
